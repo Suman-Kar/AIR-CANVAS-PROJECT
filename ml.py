@@ -47,14 +47,17 @@ mpDraw = mp.solutions.drawing_utils
 
 # Initialize the webcam
 cap = cv2.VideoCapture(0)
-ret = True
-while ret:
-    # Read each frame from the webcam
+if not cap.isOpened():
+    cap.release()
+    cv2.destroyAllWindows()
+    raise SystemExit("Could not open the webcam. Check that it is connected and available.")
+
+while True:
     ret, frame = cap.read()
+    if not ret or frame is None:
+        print("Could not read a frame from the webcam.")
+        break
 
-    x, y, c = frame.shape
-
-   
     frame = cv2.flip(frame, 1)  # Flip the frame vertically
     framergb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
